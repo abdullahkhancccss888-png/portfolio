@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Khan — GTM Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F1FB;
+    --panel:#FFFFFF;
+    --ink:#1B1230;
+    --ink-soft:#5B5470;
+    --ink-faint:#938DA8;
+    --accent:#6D4CF2;
+    --accent-ink:#4B2FCC;
+    --accent-wash:#EDE8FE;
+    --accent2:#12B8A6;
+    --accent2-wash:#DFF8F4;
+    --good:#17A673;
+    --good-wash:#E1F6ED;
+    --pending:#E8A33D;
+    --pending-wash:#FCF0DD;
+    --line:#E1DCF3;
+    --line-soft:#EBE7F8;
+    --mono:'IBM Plex Mono', monospace;
+    --sans:'Inter', sans-serif;
+    --radius:10px;
+    --grad: linear-gradient(135deg, #6D4CF2 0%, #9C6CF2 50%, #12B8A6 100%);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:88px 0;}
+  @media (max-width:640px){ section{padding:56px 0;} .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--good);
+    box-shadow:0 0 0 3px var(--good-wash);
+  }
+
+  h1,h2,h3{font-family:var(--sans); margin:0; letter-spacing:-0.02em;}
+
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,239,242,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .nav-brand{
+    font-family:var(--mono); font-weight:600; font-size:15px;
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .nav-brand .dot{color:var(--accent);}
+  .nav-links{display:flex; gap:28px; font-size:13.5px; font-family:var(--mono);}
+  .nav-links a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    background:var(--grad); color:#fff; padding:9px 16px; border-radius:7px;
+    text-decoration:none; white-space:nowrap;
+    box-shadow:0 4px 12px rgba(109,76,242,.28);
+  }
+  @media (max-width:720px){ .nav-links{display:none;} }
+  @media (max-width:420px){
+    .nav-brand span{display:none;}
+    .nav-cta{padding:8px 12px; font-size:12px;}
+    .nav-inner{padding:14px 16px;}
+  }
+
+  .nav-avatar{
+    width:26px; height:26px; border-radius:50%; object-fit:cover;
+    border:1px solid var(--line); flex-shrink:0;
+  }
+
+  .profile-chip{
+    display:flex; align-items:center; gap:12px; margin-bottom:22px;
+  }
+  .profile-photo{
+    width:56px; height:56px; border-radius:50%; object-fit:cover;
+    border:2px solid var(--panel); box-shadow:0 0 0 1px var(--line), 0 6px 14px rgba(18,22,31,.12);
+    flex-shrink:0;
+  }
+  .profile-initials{
+    display:flex; align-items:center; justify-content:center;
+    background:var(--grad); color:#fff; font-family:var(--mono);
+    font-weight:700; font-size:18px; letter-spacing:.02em;
+  }
+  .profile-name{font-family:var(--mono); font-weight:600; font-size:14.5px; color:var(--ink);}
+  .profile-role{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+
+
+    display:none; background:none; border:1px solid var(--line); border-radius:7px;
+    width:38px; height:38px; align-items:center; justify-content:center; cursor:pointer;
+    flex-shrink:0;
+  }
+  .nav-toggle span{display:block; width:16px; height:2px; background:var(--ink); position:relative;}
+  .nav-toggle span::before, .nav-toggle span::after{
+    content:""; position:absolute; left:0; width:16px; height:2px; background:var(--ink);
+  }
+  .nav-toggle span::before{top:-5px;} .nav-toggle span::after{top:5px;}
+  @media (max-width:720px){ .nav-toggle{display:flex;} }
+
+  .nav-mobile-panel{
+    display:none; flex-direction:column; gap:2px; padding:6px 28px 16px;
+    border-bottom:1px solid var(--line); background:var(--bg);
+  }
+  .nav-mobile-panel.open{display:flex;}
+  .nav-mobile-panel a{
+    font-family:var(--mono); font-size:14px; color:var(--ink-soft); text-decoration:none;
+    padding:12px 6px; border-bottom:1px solid var(--line-soft);
+  }
+  .nav-mobile-panel a:last-child{border-bottom:none;}
+
+  /* HERO */
+  .hero{padding-top:72px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero h1{
+    font-size:50px; font-weight:800; line-height:1.06; margin:18px 0 20px;
+  }
+  @media (max-width:640px){ .hero h1{font-size:34px;} }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.lead{
+    font-size:17px; color:var(--ink-soft); max-width:52ch; margin-bottom:28px;
+  }
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--grad); color:#fff; font-weight:600; font-size:14.5px;
+    padding:13px 22px; border-radius:8px; text-decoration:none;
+    box-shadow:0 6px 16px rgba(109,76,242,.3);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(109,76,242,.4);}
+  .btn-ghost{
+    border:1px solid var(--line); background:var(--panel); color:var(--ink);
+    font-weight:600; font-size:14.5px; padding:13px 22px; border-radius:8px; text-decoration:none;
+  }
+
+  /* SIGNATURE: enrichment console */
+  .console{
+    background:#10131A; border-radius:14px; padding:0; overflow:hidden;
+    box-shadow:0 20px 50px rgba(16,19,26,.28);
+    border:1px solid #262B38;
+  }
+  .console-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    border-bottom:1px solid #262B38; background:#151924;
+  }
+  .console-dot{width:9px;height:9px;border-radius:50%;background:#3A3F4E;}
+  .console-title{
+    font-family:var(--mono); font-size:11.5px; color:#7C8398; margin-left:8px;
+    letter-spacing:.05em;
+  }
+  .console-body{padding:16px;}
+  .console-row{
+    display:grid; grid-template-columns:1fr 78px 96px; gap:10px; align-items:center;
+    padding:9px 6px; border-bottom:1px solid #1D2129; font-family:var(--mono); font-size:12.5px;
+  }
+  .console-row:last-child{border-bottom:none;}
+  .console-row.head{color:#5B6172; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;}
+  .console-name{color:#E7E9F0;}
+  .console-name .co{color:#7C8398; display:block; font-size:11px; margin-top:2px;}
+  .console-source{color:#9AA3B8;}
+  .status-pill{
+    display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:100px;
+    font-size:11px; font-weight:600; width:fit-content;
+  }
+  .status-pill::before{content:""; width:6px; height:6px; border-radius:50%;}
+  .st-queued{background:#23262F; color:#8B93A3;}
+  .st-queued::before{background:#5B6172;}
+  .st-enriching{background:#3A2E12; color:#E8A33D;}
+  .st-enriching::before{background:#E8A33D; animation:pulse 1s infinite;}
+  .st-verified{background:#0F2A1C; color:#3FCE8A;}
+  .st-verified::before{background:#3FCE8A;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+  .console-footer{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:11px 16px; border-top:1px solid #262B38; background:#151924;
+    font-family:var(--mono); font-size:11px; color:#5B6172;
+  }
+  .console-footer .live{color:#3FCE8A; display:flex; align-items:center; gap:6px;}
+  .console-footer .live::before{content:""; width:6px; height:6px; border-radius:50%; background:#3FCE8A; animation:pulse 1.4s infinite;}
+
+  /* STATS */
+  .stats{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--panel);
+  }
+  .stats .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  }
+  @media (max-width:720px){ .stats .wrap{grid-template-columns:repeat(2,1fr);} }
+  .stat{
+    padding:32px 20px; text-align:left; border-right:1px solid var(--line-soft);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--mono); font-size:32px; font-weight:600; color:var(--ink);}
+  .stat .label{font-size:13px; color:var(--ink-soft); margin-top:4px;}
+
+  /* SECTION HEAD */
+  .section-head{margin-bottom:40px; max-width:60ch;}
+  .section-head h2{font-size:30px; font-weight:800; margin-top:10px;}
+  .section-head p{color:var(--ink-soft); margin-top:10px; font-size:15px;}
+
+  /* PROJECTS */
+  .projects-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:820px){ .projects-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+  }
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+  .card-tools{display:flex; flex-wrap:wrap; gap:6px;}
+  .tool-tag{
+    font-family:var(--mono); font-size:11px; font-weight:600; padding:4px 9px;
+    border-radius:100px; background:var(--accent-wash); color:var(--accent-ink);
+  }
+  .card h3{font-size:18px; font-weight:700;}
+  .card .field{font-size:13.5px;}
+  .card .field b{
+    display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--ink-faint); font-weight:600; margin-bottom:4px;
+  }
+  .card .field p{margin:0; color:var(--ink-soft);}
+  .card .result{
+    background:var(--good-wash); border-radius:8px; padding:12px 14px; font-size:13.5px;
+    color:#136B44; font-weight:500;
+  }
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:820px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-col{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .skill-col h4{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-faint); font-weight:600; margin:0 0 14px;
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-size:13px; padding:6px 12px; border-radius:8px; background:var(--bg);
+    border:1px solid var(--line-soft); color:var(--ink);
+  }
+
+  /* EXPERIENCE */
+  .timeline-item{
+    display:grid; grid-template-columns:150px 1fr; gap:24px; padding:26px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .timeline-item:first-child{border-top:1px solid var(--line);}
+  @media (max-width:640px){ .timeline-item{grid-template-columns:1fr; gap:8px;} }
+  .timeline-date{font-family:var(--mono); font-size:12.5px; color:var(--ink-faint); padding-top:2px;}
+  .timeline-role h3{font-size:17px; font-weight:700;}
+  .timeline-role .org{color:var(--accent-ink); font-weight:600; font-size:14px; margin-top:2px;}
+  .timeline-role ul{margin:14px 0 0; padding-left:18px; color:var(--ink-soft); font-size:14.5px;}
+  .timeline-role li{margin-bottom:6px;}
+
+  /* CERTS */
+  .certs{display:flex; gap:16px; flex-wrap:wrap;}
+  .cert-card{
+    flex:1; min-width:240px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px;
+  }
+  .cert-card .badge{
+    font-family:var(--mono); font-size:10.5px; color:var(--good); background:var(--good-wash);
+    display:inline-block; padding:3px 8px; border-radius:100px; margin-bottom:10px; font-weight:600;
+  }
+  .cert-card h4{font-size:15px; margin:0 0 4px;}
+  .cert-card p{margin:0; font-size:13px; color:var(--ink-soft);}
+
+  /* CONTACT / FOOTER */
+  .contact{
+    background:var(--ink); color:#fff; border-radius:16px; padding:48px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;
+  }
+  @media (max-width:640px){ .contact{padding:32px 24px;} }
+  .contact h2{font-size:28px; font-weight:800; max-width:16ch;}
+  .contact p{color:#A7ADBB; margin-top:10px; max-width:40ch; font-size:14.5px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:14px;}
+  .contact-links a{text-decoration:none; display:flex; align-items:center; gap:10px;}
+  .contact-links a:hover{color:var(--accent);}
+  footer{text-align:center; padding:28px 0 60px; font-size:12.5px; color:var(--ink-faint); font-family:var(--mono);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      abdullah<span class="dot">.</span>khan <span style="color:var(--ink-faint); font-weight:400;">/ gtm</span>
+    </div>
+    <div class="nav-links">
+      <a href="#work" data-scroll="work">Work</a>
+      <a href="#stack" data-scroll="stack">Stack</a>
+      <a href="#experience" data-scroll="experience">Experience</a>
+      <a href="#contact" data-scroll="contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="mailto:abdullahkhancccss888@gmail.com">Hire me</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="nav-mobile-panel" id="navMobilePanel">
+    <a href="#work" data-scroll="work">Work</a>
+    <a href="#stack" data-scroll="stack">Stack</a>
+    <a href="#experience" data-scroll="experience">Experience</a>
+    <a href="#contact" data-scroll="contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="profile-chip">
+        <div class="profile-photo profile-initials">AK</div>
+        <div>
+          <div class="profile-name">Abdullah Khan</div>
+          <div class="profile-role">GTM Engineer · Islamabad, PK</div>
+        </div>
+      </div>
+      <div class="eyebrow">Available for GTM / RevOps internships</div>
+      <h1>I build the systems that find<span class="accent">,</span> enrich<span class="accent">,</span> and reach your next customer.</h1>
+      <p class="lead">GTM engineer and Software Engineering student (UET Taxila). Two years freelancing on outbound systems, prospect enrichment pipelines, and AI research agents for 3–5 clients across Upwork, Fiverr, and direct engagements.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:abdullahkhancccss888@gmail.com">abdullahkhancccss888@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-bar">
+        <div class="console-dot"></div><div class="console-dot"></div><div class="console-dot"></div>
+        <div class="console-title">waterfall-enrichment.clay</div>
+      </div>
+      <div class="console-body">
+        <div class="console-row head">
+          <span>Prospect</span><span>Source</span><span>Status</span>
+        </div>
+        <div class="console-row" data-row>
+          <span class="console-name">J. Whitfield<span class="co">Northlane Robotics</span></span>
+          <span class="console-source" data-source>Apollo.io</span>
+          <span class="status-pill st-queued" data-status>queued</span>
+        </div>
+        <div class="console-row" data-row>
+          <span class="console-name">S. Adeyemi<span class="co">Basil Health</span></span>
+          <span class="console-source" data-source>Clay</span>
+          <span class="status-pill st-enriching" data-status>enriching</span>
+        </div>
+        <div class="console-row" data-row>
+          <span class="console-name">R. Coelho<span class="co">Ferra Systems</span></span>
+          <span class="console-source" data-source>Harmonic</span>
+          <span class="status-pill st-verified" data-status>verified</span>
+        </div>
+        <div class="console-row" data-row>
+          <span class="console-name">M. Torbin<span class="co">Vault & Co</span></span>
+          <span class="console-source" data-source>Owler</span>
+          <span class="status-pill st-queued" data-status>queued</span>
+        </div>
+      </div>
+      <div class="console-footer">
+        <span class="live">syncing to hubspot</span>
+        <span>4 / 4 rows</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num">3–5</div><div class="label">clients delivered end-to-end</div></div>
+    <div class="stat"><div class="num">8</div><div class="label">GTM tools orchestrated together</div></div>
+    <div class="stat"><div class="num">2 yrs</div><div class="label">freelancing in outbound &amp; enrichment</div></div>
+    <div class="stat"><div class="num">100%</div><div class="label">independent scoping-to-delivery</div></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Work</div>
+      <h2>Systems, not just campaigns</h2>
+      <p>Each engagement below pairs a specific GTM problem with the stack used to solve it — from first-touch list building to CRM handoff.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Waterfall enrichment pipeline</h3>
+        </div>
+        <div class="card-tools">
+          <span class="tool-tag">Clay</span><span class="tool-tag">Apollo.io</span>
+          <span class="tool-tag">Harmonic</span><span class="tool-tag">Owler</span>
+        </div>
+        <div class="field"><b>Problem</b><p>Clients needed ICP-matched prospect lists with verified emails, not just scraped contacts with high bounce risk.</p></div>
+        <div class="field"><b>Build</b><p>Layered Clay tables that cascade a contact through Apollo.io, Harmonic, and Owler in sequence — each source only queried if the last one failed to return a verified match — enriching with funding stage, headcount growth, and tech stack.</p></div>
+        <div class="result">Cut manual list-building time while keeping enrichment cost per verified contact low by only paying for fallback sources when needed.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Claygent AI research agents</h3>
+        </div>
+        <div class="card-tools">
+          <span class="tool-tag">Clay</span><span class="tool-tag">Claygent</span><span class="tool-tag">Harmonic</span>
+        </div>
+        <div class="field"><b>Problem</b><p>Reps were spending 10–15 minutes per account manually researching triggers before outreach.</p></div>
+        <div class="field"><b>Build</b><p>Configured Claygent agents to auto-pull and summarize recent funding announcements, hiring surges, and tech-stack changes per account, writing a ready-to-use opening line straight into the enrichment table.</p></div>
+        <div class="result">Turned account research from a manual step into a background process that runs ahead of every campaign send.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Cold email deliverability infrastructure</h3>
+        </div>
+        <div class="card-tools">
+          <span class="tool-tag">Instantly.ai</span>
+        </div>
+        <div class="field"><b>Problem</b><p>Client campaigns were landing in spam after scaling send volume too fast on a single domain.</p></div>
+        <div class="field"><b>Build</b><p>Set up multi-inbox sending pools in Instantly.ai with staggered warmup schedules, domain rotation, and sending-limit ramps tied to inbox health scores.</p></div>
+        <div class="result">Kept inbox placement healthy while scaling daily send volume, protecting domain reputation as campaigns grew.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Multi-sequence outbound scaling</h3>
+        </div>
+        <div class="card-tools">
+          <span class="tool-tag">Smartlead</span><span class="tool-tag">Clay</span>
+        </div>
+        <div class="field"><b>Problem</b><p>A single sequence couldn't handle segment-specific messaging across multiple ICPs at once.</p></div>
+        <div class="field"><b>Build</b><p>Built parallel Smartlead campaigns per segment, fed directly from Clay-enriched lists, with A/B-tested subject lines and reply-triggered sequence exits so leads didn't get double-messaged.</p></div>
+        <div class="result">Let one client run several ICP-specific campaigns simultaneously without inbox overlap or messaging collisions.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>CRM handoff &amp; lifecycle automation</h3>
+        </div>
+        <div class="card-tools">
+          <span class="tool-tag">HubSpot</span><span class="tool-tag">Clay</span>
+        </div>
+        <div class="field"><b>Problem</b><p>Enriched leads and campaign replies were sitting in spreadsheets instead of reaching sales in a usable state.</p></div>
+        <div class="field"><b>Build</b><p>Synced enrichment fields and reply sentiment straight into HubSpot custom properties, with lifecycle-stage automation to route positive replies to sales the moment they landed.</p></div>
+        <div class="result">Removed the manual copy-paste step between outbound tools and the CRM sales actually worked from.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Account &amp; competitive signal tracking</h3>
+        </div>
+        <div class="card-tools">
+          <span class="tool-tag">Owler</span><span class="tool-tag">Harmonic</span>
+        </div>
+        <div class="field"><b>Problem</b><p>Outbound was going out on a schedule instead of when accounts actually showed buying signals.</p></div>
+        <div class="field"><b>Build</b><p>Layered Owler competitor and news alerts with Harmonic growth signals to flag accounts hitting funding, leadership, or headcount triggers, feeding them into priority outbound queues.</p></div>
+        <div class="result">Shifted outreach timing from calendar-based to signal-based, prioritizing accounts most likely to be in-market.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Stack</div>
+      <h2>Tools I build with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>GTM &amp; Enrichment</h4>
+        <div class="pill-row">
+          <span class="pill">Clay</span><span class="pill">Claygent</span><span class="pill">Apollo.io</span>
+          <span class="pill">Harmonic</span><span class="pill">Owler</span><span class="pill">Crunchbase</span>
+          <span class="pill">BuiltWith</span><span class="pill">Outscraper</span>
+          <span class="pill">LinkedIn Sales Navigator</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>Outbound &amp; CRM</h4>
+        <div class="pill-row">
+          <span class="pill">Instantly.ai</span><span class="pill">Smartlead</span><span class="pill">HubSpot</span>
+          <span class="pill">Cold Email Sequencing</span><span class="pill">ICP &amp; TAM Definition</span>
+          <span class="pill">Lead Scoring</span><span class="pill">Campaign Automation</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>Technical</h4>
+        <div class="pill-row">
+          <span class="pill">Python</span><span class="pill">SQL</span><span class="pill">C++</span>
+          <span class="pill">Google Sheets</span><span class="pill">Excel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>Where this was built</h2>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2024 — Present</div>
+      <div class="timeline-role">
+        <h3>GTM &amp; Outbound Specialist</h3>
+        <div class="org">Freelance — Upwork, Fiverr &amp; Direct Clients</div>
+        <ul>
+          <li>Delivered end-to-end GTM engineering for 3–5 clients: ICP definition, lead sourcing, data enrichment, and outbound campaign execution.</li>
+          <li>Built and enriched targeted prospect lists using Clay, Apollo.io, LinkedIn Sales Navigator, Crunchbase, BuiltWith, Harmonic, and Outscraper.</li>
+          <li>Designed personalized cold email sequences, improving lead quality with Claygent research agents surfacing funding, tech stack, and news signals.</li>
+          <li>Managed client scoping, communication, and delivery timelines independently across platform and direct-client work.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Expected 2028</div>
+      <div class="timeline-role">
+        <h3>BS Software Engineering</h3>
+        <div class="org">UET Taxila</div>
+        <ul>
+          <li>Coursework in C++ and SQL, applied alongside freelance GTM engineering work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Certifications</div>
+      <h2>Formal training</h2>
+    </div>
+    <div class="certs">
+      <div class="cert-card">
+        <span class="badge">Certified</span>
+        <h4>Growth Engine X — GTM Engineering</h4>
+        <p>Applied GTM systems and automation training.</p>
+      </div>
+      <div class="cert-card">
+        <span class="badge">Certified</span>
+        <h4>CS50P — Introduction to Programming with Python</h4>
+        <p>Harvard University</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Let's build your outbound engine.</h2>
+        <p>Open to GTM / Sales Operations internships and freelance systems work. Based in Islamabad, Pakistan — happy to work remote/async.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:abdullahkhancccss888@gmail.com">✉ abdullahkhancccss888@gmail.com</a>
+        <a href="tel:+923165636076">☎ +92 316 5636076</a>
+        <a href="#">↗ LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Abdullah Khan — Islamabad, Pakistan</footer>
+
+<script>
+  // Mobile hamburger toggle
+  const navToggle = document.getElementById('navToggle');
+  const navMobilePanel = document.getElementById('navMobilePanel');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navMobilePanel.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  // Smooth-scroll to sections via JS instead of relying on native #hash
+  // navigation, which can misbehave when this page is rendered inside
+  // an embedded preview frame.
+  document.querySelectorAll('[data-scroll]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.getAttribute('data-scroll'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      navMobilePanel.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Cycle the enrichment console rows through queued → enriching → verified,
+  // and rotate which source each row is currently pulling from.
+  const sources = ["Apollo.io","Clay","Harmonic","Owler"];
+  const states = [
+    {cls:"st-queued", label:"queued"},
+    {cls:"st-enriching", label:"enriching"},
+    {cls:"st-verified", label:"verified"}
+  ];
+  const rows = document.querySelectorAll('[data-row]');
+  rows.forEach((row, i) => {
+    let stateIdx = (i) % states.length;
+    let sourceIdx = i % sources.length;
+    const statusEl = row.querySelector('[data-status]');
+    const sourceEl = row.querySelector('[data-source]');
+    setInterval(() => {
+      stateIdx = (stateIdx + 1) % states.length;
+      if(stateIdx === 0){ sourceIdx = (sourceIdx + 1) % sources.length; sourceEl.textContent = sources[sourceIdx]; }
+      const s = states[stateIdx];
+      statusEl.className = "status-pill " + s.cls;
+      statusEl.textContent = s.label;
+    }, 2200 + i*350);
+  });
+</script>
+
+</body>
+</html>
